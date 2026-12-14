@@ -1,0 +1,16 @@
+{
+    "model": "Random Forest Regressor",
+    "target": "target_PM25",
+    "forecast_horizon": "1 hour",
+    "n_estimators": 150,
+    "max_depth": 20,
+    "n_features": 53,
+    "train_samples": 333088,
+    "test_samples": 83461,
+    "training_time_seconds": 118.55,
+    "MAE": 9.3638,
+    "RMSE": 18.0149,
+    "R2": 0.9532,
+    "baseline_MAE": 10.0499,
+    "baseline_RMSE": 19.6321
+}

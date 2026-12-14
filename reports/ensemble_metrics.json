@@ -1,0 +1,16 @@
+{
+    "model": "Voting Regressor",
+    "target": "target_PM25",
+    "forecast_horizon": "1 hour",
+    "algorithms": [
+        "Random Forest",
+        "Extra Trees",
+        "HistGradientBoosting"
+    ],
+    "train_samples": 333088,
+    "test_samples": 83461,
+    "training_time_seconds": 178.34,
+    "MAE": 9.2427,
+    "RMSE": 17.8289,
+    "R2": 0.9541
+}

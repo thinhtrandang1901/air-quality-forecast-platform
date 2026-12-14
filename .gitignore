@@ -1,0 +1,23 @@
+﻿# Environment
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local database
+data/accounts.sqlite3
+
+# IDE and backups
+.vscode/
+*.bak
+
+# Large model files
+artifacts/*.joblib
+data/processed/beijing_modeling.csv
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1208 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirSense AI | Air Quality Intelligence</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07131d; --panel:#0d1d29; --panel2:#102431;
+  --line:#1b3543; --text:#e8f3f5; --muted:#829ba7;
+  --cyan:#38d9e6; --green:#55dda1; --orange:#ffb45c;
+  --red:#ff727c; --blue:#579bff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#091923;border-right:1px solid var(--line);padding:27px 17px;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}
+.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#32dbe4,#4bd99b);display:grid;place-items:center;color:#06212a;font-size:21px;font-weight:800}
+.brand-name{font-family:'Space Grotesk';font-weight:700;font-size:19px;letter-spacing:-.5px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.nav-label{font-size:10px;color:#59727e;letter-spacing:1.8px;padding:13px 12px 9px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:#8ca4ae;font-size:13px;cursor:pointer;margin:3px 0;transition:.2s}
+.nav:hover,.nav.active{background:#142d39;color:var(--cyan)}
+.nav.active{box-shadow:inset 3px 0 var(--cyan)}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{position:absolute;bottom:22px;left:20px;right:20px}
+.status-box{border:1px solid var(--line);border-radius:11px;padding:13px;background:#0c202b}
+.status-line{display:flex;align-items:center;gap:8px;font-size:11px;color:#b7cbd1}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+.status-note{font-size:10px;color:#66808c;margin-top:8px;line-height:1.5}
+.main{margin-left:245px;width:calc(100% - 245px);padding:27px 34px 45px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}
+.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:700}
+h1{font:600 27px 'Space Grotesk';margin:6px 0 0;letter-spacing:-.7px}
+.top-right{display:flex;align-items:center;gap:12px}
+.live-pill{border:1px solid #235044;color:var(--green);background:#102c2b;padding:8px 12px;border-radius:20px;font-size:11px;display:flex;gap:8px;align-items:center}
+.time{font-size:11px;color:var(--muted)}
+.section{display:none}
+.section.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px}
+.section-head h2{font:600 17px 'Space Grotesk';margin:0}
+.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}
+.metric-top{display:flex;justify-content:space-between;align-items:center}
+.metric-label{font-size:11px;color:var(--muted)}
+.metric-icon{width:30px;height:30px;border-radius:9px;background:#15313c;display:grid;place-items:center;font-size:15px}
+.metric-value{font:600 29px 'Space Grotesk';margin:14px 0 5px;letter-spacing:-1px}
+.metric-unit{font-size:11px;color:var(--muted);font-weight:400}
+.metric-foot{font-size:10px;color:#76909b}
+.cyan{color:var(--cyan)}.green{color:var(--green)}.orange{color:var(--orange)}.blue{color:var(--blue)}
+.grid-main{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin-top:15px}
+.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card-title h3{font:600 13px 'Space Grotesk';margin:0}
+.card-title span{font-size:10px;color:var(--muted)}
+.chart-wrap{height:260px;position:relative}
+.chart-wrap.small{height:220px}
+.station-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.station{background:#102431;border:1px solid #1b3947;border-radius:10px;padding:12px}
+.station-name{font-size:11px;color:#c8d9de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station-value{font:600 21px 'Space Grotesk';margin:9px 0 3px}
+.station-unit{font-size:9px;color:var(--muted)}
+.station-bar{height:3px;background:#203a46;border-radius:5px;margin-top:10px;overflow:hidden}
+.station-bar i{display:block;height:100%;border-radius:5px;background:var(--cyan)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
+th{text-align:left;color:#78939e;font-weight:500;padding:11px;border-bottom:1px solid var(--line)}
+td{padding:12px 11px;border-bottom:1px solid #172e3a;color:#c4d5da}
+tr:last-child td{border-bottom:0}
+.tag{padding:4px 8px;border-radius:5px;font-size:9px;background:#153d38;color:var(--green)}
+.tag.warn{background:#423321;color:var(--orange)}
+.tag.bad{background:#40252b;color:var(--red)}
+.note{font-size:10px;color:#718b96;line-height:1.6;margin-top:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.model-stat{padding:16px;background:#102431;border-radius:10px;border:1px solid #1b3947}
+.model-stat label{font-size:10px;color:var(--muted)}
+.model-stat strong{display:block;font:600 24px 'Space Grotesk';margin-top:9px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.footer{font-size:10px;color:#536e79;text-align:center;margin-top:35px;padding-top:18px;border-top:1px solid var(--line)}
+.mobile-menu{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.station-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ .sidebar{width:65px;padding:18px 8px}.brand{padding:0 4px 25px}.brand-text,.nav-label,.nav span:not(.nav-icon),.sidebar-bottom{display:none}
+ .nav{justify-content:center;padding:13px 5px}.nav-icon{font-size:18px}
+ .main{margin-left:65px;width:calc(100% - 65px);padding:20px 13px}
+ h1{font-size:21px}.topbar{align-items:flex-start}.time{display:none}
+ .cards{gap:9px}.card{padding:12px}.metric-value{font-size:23px}
+ .station-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}
+ .model-grid{grid-template-columns:1fr}.section-head{margin-top:22px}
+}
+
+.station-map{height:440px;width:100%;border-radius:10px;overflow:hidden;background:#102431;z-index:1}
+.map-legend{display:flex;gap:17px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.map-legend span{display:flex;align-items:center;gap:6px}
+.map-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102431;color:#e8f3f5}
+.leaflet-popup-content{font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.7}
+.leaflet-container a{color:#38d9e6}
+@media(max-width:700px){.station-map{height:350px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div class="brand-text"><div class="brand-name">AirSense AI</div><div class="brand-sub">ENVIRONMENTAL INTELLIGENCE</div></div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <div class="nav active" data-page="overview"><span class="nav-icon">◫</span><span>Overview</span></div>
+  <div class="nav" data-page="stations"><span class="nav-icon">⌖</span><span>Station Monitoring</span></div>
+  <div class="nav" data-page="forecast"><span class="nav-icon">⌁</span><span>AI Forecast</span></div>
+  <div class="nav" data-page="analytics"><span class="nav-icon">▥</span><span>Model Analytics</span></div>
+  <div class="nav" data-page="history"><span class="nav-icon">◷</span><span>Data History</span></div>
+  <div class="sidebar-bottom">
+    <div class="status-box">
+      <div class="status-line"><i class="dot"></i> API SYSTEM ONLINE</div>
+      <div class="status-note">AirSense AI · Beijing monitoring platform</div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><div class="eyebrow">AIR QUALITY INTELLIGENCE PLATFORM</div><h1 id="page-title">Overview Dashboard</h1></div>
+  <div class="top-right"><div class="live-pill"><i class="dot"></i> SYSTEM ONLINE</div><div class="time" id="clock">--:--:--</div></div>
+</header>
+
+<section class="section active" id="overview">
+  <div class="cards">
+    <div class="card"><div class="metric-top"><span class="metric-label">Average PM2.5</span><span class="metric-icon">◉</span></div><div class="metric-value cyan" id="avg-pm25">--</div><div class="metric-foot">µg/m³ · Latest observation</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label">Average PM10</span><span class="metric-icon">◌</span></div><div class="metric-value green" id="avg-pm10">--</div><div class="metric-foot">µg/m³ · Latest observation</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label">Monitoring Stations</span><span class="metric-icon">⌖</span></div><div class="metric-value blue" id="station-count">--</div><div class="metric-foot">Beijing observation network</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label">Forecast PM2.5</span><span class="metric-icon">⌁</span></div><div class="metric-value orange" id="forecast-avg">--</div><div class="metric-foot">µg/m³ · Next-hour prediction</div></div>
+  </div>
+
+  <div class="grid-main">
+    <div class="card">
+      <div class="card-title"><h3>PM2.5 FORECAST BY STATION</h3><span id="forecast-time">Latest forecast</span></div>
+      <div class="chart-wrap"><canvas id="forecastChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><h3>MODEL PERFORMANCE</h3><span>Ensemble Learning</span></div>
+      <div class="model-grid" style="grid-template-columns:1fr">
+        <div class="model-stat"><label>MEAN ABSOLUTE ERROR</label><strong class="cyan">9.24</strong><label>µg/m³ · MAE</label></div>
+        <div class="model-stat"><label>ROOT MEAN SQUARED ERROR</label><strong class="green">17.83</strong><label>µg/m³ · RMSE</label></div>
+        <div class="model-stat"><label>COEFFICIENT OF DETERMINATION</label><strong class="blue">95.41%</strong><label>R² score</label></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head"><div><h2>Station Overview</h2><p>Latest available observations across the monitoring network</p></div></div>
+  <div class="card"><div class="station-grid" id="overview-stations"><div class="empty">Loading station data...</div></div></div>
+  <div class="note">Data context: the realtime simulator replays historical Beijing observations. Values shown are simulated incoming observations, not measurements of today's air quality.</div>
+</section>
+
+<section class="section" id="stations">
+  <div class="section-head"><div><h2>Monitoring Network</h2><p>Air quality observations from 12 Beijing stations</p></div></div>
+  <div class="cards" style="margin-bottom:15px">
+    <div class="card"><div class="metric-label">Stations reporting</div><div class="metric-value cyan" id="monitor-count">--</div></div>
+    <div class="card"><div class="metric-label">Network average PM2.5</div><div class="metric-value green" id="monitor-pm25">--</div></div>
+    <div class="card"><div class="metric-label">Network average PM10</div><div class="metric-value blue" id="monitor-pm10">--</div></div>
+    <div class="card"><div class="metric-label">Latest data timestamp</div><div class="metric-value orange" style="font-size:15px" id="monitor-time">--</div></div>
+  </div>
+  <div class="card" style="margin-bottom:15px">
+    <div class="card-title">
+      <h3>BEIJING MONITORING NETWORK MAP</h3>
+      <span>12 monitoring stations</span>
+    </div>
+    <div class="map-legend" style="margin-bottom:13px">
+      <span><i class="map-dot" style="background:#55dda1"></i>Good ? 35</span>
+      <span><i class="map-dot" style="background:#ffb45c"></i>Moderate 36?75</span>
+      <span><i class="map-dot" style="background:#ff727c"></i>High > 75</span>
+    </div>
+    <div id="station-map" class="station-map"></div>
+    <div class="note">Marker colors represent the latest PM2.5 observation. Select a marker to view station details. Map coordinates are based on published Beijing monitoring-station locations.</div>
+  </div>
+  <div class="card"><div class="card-title"><h3>STATION DETAILS</h3><span>Latest observation per station</span></div>
+    <div class="table-wrap"><table><thead><tr><th>STATION</th><th>PM2.5</th><th>PM10</th><th>SO₂</th><th>NO₂</th><th>CO</th><th>TEMP</th><th>STATUS</th></tr></thead><tbody id="station-table"><tr><td colspan="8">Loading...</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="section" id="forecast">
+  <div class="section-head"><div><h2>AI Forecast Center</h2><p>Next-hour PM2.5 predictions generated by the ensemble model</p></div></div>
+  <div class="cards">
+    <div class="card"><div class="metric-label">Forecast average</div><div class="metric-value cyan" id="fc-avg">--</div><div class="metric-foot">µg/m³</div></div>
+    <div class="card"><div class="metric-label">Highest prediction</div><div class="metric-value orange" id="fc-max">--</div><div class="metric-foot">µg/m³</div></div>
+    <div class="card"><div class="metric-label">Lowest prediction</div><div class="metric-value green" id="fc-min">--</div><div class="metric-foot">µg/m³</div></div>
+    <div class="card"><div class="metric-label">Stations forecasted</div><div class="metric-value blue" id="fc-count">--</div><div class="metric-foot">Station-level predictions</div></div>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>NEXT-HOUR PM2.5 PREDICTIONS</h3><span id="fc-timestamp">--</span></div><div class="chart-wrap"><canvas id="detailForecastChart"></canvas></div></div>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>FORECAST DETAILS</h3><span>Ensemble model output</span></div><div class="table-wrap"><table><thead><tr><th>STATION</th><th>INPUT TIME</th><th>FORECAST TIME</th><th>CURRENT PM2.5</th><th>PREDICTED PM2.5</th><th>MODEL</th></tr></thead><tbody id="forecast-table"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div>
+  <div class="note">The model predicts PM2.5 for the next hour based on the latest available station features. Forecast timestamps follow the historical simulator timeline.</div>
+</section>
+
+<section class="section" id="analytics">
+  <div class="section-head"><div><h2>Model Analytics</h2><p>Evaluation results on the chronological test dataset</p></div></div>
+  <div class="cards">
+    <div class="card"><div class="metric-label">MAE</div><div class="metric-value cyan">9.2427</div><div class="metric-foot">Lower is better</div></div>
+    <div class="card"><div class="metric-label">RMSE</div><div class="metric-value green">17.8289</div><div class="metric-foot">Lower is better</div></div>
+    <div class="card"><div class="metric-label">R² Score</div><div class="metric-value blue">0.9541</div><div class="metric-foot">Higher is better</div></div>
+    <div class="card"><div class="metric-label">Input features</div><div class="metric-value orange">53</div><div class="metric-foot">Engineered features</div></div>
+  </div>
+  <div class="two-col" style="margin-top:15px">
+    <div class="card"><div class="card-title"><h3>MODEL COMPARISON</h3><span>Common test subset</span></div><div class="chart-wrap small"><canvas id="modelChart"></canvas></div></div>
+    <div class="card"><div class="card-title"><h3>ENSEMBLE ARCHITECTURE</h3><span>Voting Regressor</span></div>
+      <div class="model-stat" style="margin-bottom:10px"><label>MODEL 01</label><strong style="font-size:17px">Random Forest</strong></div>
+      <div class="model-stat" style="margin-bottom:10px"><label>MODEL 02</label><strong style="font-size:17px">Extra Trees</strong></div>
+      <div class="model-stat"><label>MODEL 03</label><strong style="font-size:17px">HistGradientBoosting</strong></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>EVALUATION METRICS</h3><span>Test-set performance</span></div><div class="table-wrap"><table><thead><tr><th>MODEL</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead><tbody>
+    <tr><td>Baseline</td><td>10.0499</td><td>19.6321</td><td>0.9444</td></tr>
+    <tr><td>Random Forest</td><td>9.3498</td><td>17.9947</td><td>0.9533</td></tr>
+    <tr><td><b class="cyan">Ensemble Learning</b></td><td>9.2277</td><td>17.8061</td><td>0.9543</td></tr>
+  </tbody></table></div></div>
+  <div class="note">Evaluation metrics above are from the common-subset model comparison. The headline model metrics use the full test set. Small differences are expected because the evaluation subsets differ.</div>
+</section>
+
+<section class="section" id="history">
+  <div class="section-head"><div><h2>Data History</h2><p>Historical observations and stored model predictions</p></div></div>
+  <div class="cards">
+    <div class="card"><div class="metric-label">Observation records loaded</div><div class="metric-value cyan" id="history-count">--</div></div>
+    <div class="card"><div class="metric-label">Prediction records</div><div class="metric-value green" id="history-pred-count">--</div></div>
+    <div class="card"><div class="metric-label">Unique stations</div><div class="metric-value blue" id="history-stations">--</div></div>
+    <div class="card"><div class="metric-label">Displayed records</div><div class="metric-value orange" id="history-displayed">--</div></div>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>RECENT OBSERVATIONS</h3><span>Latest 100 records</span></div><div class="table-wrap"><table><thead><tr><th>DATETIME</th><th>STATION</th><th>PM2.5</th><th>PM10</th><th>SO₂</th><th>NO₂</th><th>TEMP</th><th>WIND SPEED</th></tr></thead><tbody id="history-table"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></div>
+</section>
+
+<div class="footer">AIRSENSE AI · AIR QUALITY FORECAST PLATFORM · BEIJING MULTI-SITE DATASET</div>
+</main>
+</div>
+
+<script>
+const API = '';
+let forecastChart, detailForecastChart, modelChart;
+const $ = id => document.getElementById(id);
+const num = v => v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? '--' : Number(v).toFixed(2);
+const value = (obj, ...keys) => {
+  for (const k of keys) if (obj && obj[k] !== undefined && obj[k] !== null) return obj[k];
+  return null;
+};
+const fmtDate = d => d ? String(d).replace('T',' ').slice(0,19) : '--';
+const statusFor = v => {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return ['Unknown',''];
+  if (n <= 35) return ['Good',''];
+  if (n <= 75) return ['Moderate','warn'];
+  return ['High','bad'];
+};
+async function getJSON(path) {
+  const response = await fetch(API + path);
+  if (!response.ok) throw new Error('API error ' + response.status);
+  return response.json();
+}
+function setText(id, val) { if ($(id)) $(id).textContent = val ?? '--'; }
+
+function createChart(canvasId, labels, datasets, horizontal=false) {
+  const ctx = $(canvasId);
+  if (!ctx) return null;
+  return new Chart(ctx, {
+    type:'bar',
+    data:{labels,datasets},
+    options:{
+      responsive:true,maintainAspectRatio:false,indexAxis:horizontal?'y':'x',
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#102431',titleColor:'#e8f3f5',bodyColor:'#b9cdd3'}},
+      scales:{
+        x:{grid:{color:'#1b3543'},ticks:{color:'#829ba7',font:{size:9}}},
+        y:{grid:{color:'#1b3543'},ticks:{color:'#829ba7',font:{size:9}}}
+      }
+    }
+  });
+}
+function updateChart(chart, labels, data) {
+  if (!chart) return;
+  chart.data.labels = labels;
+  chart.data.datasets[0].data = data;
+  chart.update();
+}
+
+async function loadOverview() {
+  const [overview, stations, forecasts] = await Promise.all([
+    getJSON('/api/overview'), getJSON('/api/stations'), getJSON('/api/forecast')
+  ]);
+  setText('avg-pm25',num(overview.avg_pm25));
+  setText('avg-pm10',num(overview.avg_pm10));
+  setText('station-count',overview.total_stations ?? '--');
+  setText('forecast-avg',num(overview.forecast_avg));
+  setText('forecast-time',fmtDate(overview.forecast_time));
+  const latestForecast = latestForecastRows(forecasts);
+  updateChart(forecastChart,latestForecast.map(x=>x.station),latestForecast.map(x=>Number(x.PM25_predicted)));
+  $('overview-stations').innerHTML = stations.length ? stations.map(s=>{
+    const pm = value(s,'PM2.5','pm25');
+    const pct = Math.min(100,Math.max(2,(Number(pm)||0)/150*100));
+    return `<div class="station"><div class="station-name">${s.station}</div><div class="station-value cyan">${num(pm)}</div><div class="station-unit">PM2.5 · µg/m³</div><div class="station-bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join('') : '<div class="empty">No station data available</div>';
+}
+
+function latestForecastRows(rows) {
+  if (!rows.length) return [];
+  const times = rows.map(x=>x.forecast_datetime).filter(Boolean).sort();
+  const latest = times[times.length-1];
+  return rows.filter(x=>x.forecast_datetime===latest);
+}
+
+
+// Coordinates: Beijing Multi-Site Air-Quality monitoring stations
+const STATION_COORDS = {
+  Aotizhongxin: [39.982, 116.397],
+  Changping: [40.217, 116.230],
+  Dingling: [40.292, 116.220],
+  Dongsi: [39.929, 116.417],
+  Guanyuan: [39.929, 116.339],
+  Gucheng: [39.914, 116.184],
+  Huairou: [40.328, 116.628],
+  Nongzhanguan: [39.937, 116.461],
+  Shunyi: [40.127, 116.655],
+  Tiantan: [39.886, 116.407],
+  Wanliu: [39.987, 116.287],
+  Wanshouxigong: [39.878, 116.352]
+};
+
+let stationMap = null;
+let stationMarkers = [];
+
+function pmColor(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return '#829ba7';
+  if (n <= 35) return '#55dda1';
+  if (n <= 75) return '#ffb45c';
+  return '#ff727c';
+}
+
+function renderStationMap(rows) {
+  const mapElement = $('station-map');
+  if (!mapElement || typeof L === 'undefined') return;
+
+  if (!stationMap) {
+    stationMap = L.map('station-map').setView([40.05, 116.40], 9);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18
+    }).addTo(stationMap);
+  }
+
+  stationMarkers.forEach(marker => stationMap.removeLayer(marker));
+  stationMarkers = [];
+
+  rows.forEach(s => {
+    const coords = STATION_COORDS[s.station];
+    if (!coords) return;
+
+    const pm = value(s, 'PM2.5', 'pm25');
+    const pm10 = value(s, 'PM10', 'pm10');
+    const color = pmColor(pm);
+    const [status] = statusFor(pm);
+
+    const marker = L.circleMarker(coords, {
+      radius: 9,
+      color: color,
+      weight: 2,
+      fillColor: color,
+      fillOpacity: 0.85
+    }).addTo(stationMap);
+
+    marker.bindPopup(`
+      <b>${s.station}</b><br>
+      PM2.5: <b>${num(pm)} ?g/m?</b><br>
+      PM10: ${num(pm10)} ?g/m?<br>
+      Status: <b>${status}</b><br>
+      Updated: ${fmtDate(s.datetime || s.source_datetime)}
+    `);
+
+    stationMarkers.push(marker);
+  });
+
+  requestAnimationFrame(() => stationMap.invalidateSize());
+}
+
+
+async function loadStations() {
+  const rows = await getJSON('/api/stations');
+  renderStationMap(rows);
+  const avg = key => rows.length ? rows.reduce((a,s)=>a+(Number(value(s,key))||0),0)/rows.length : null;
+  setText('monitor-count',rows.length);
+  setText('monitor-pm25',num(avg('PM2.5')));
+  setText('monitor-pm10',num(avg('PM10')));
+  setText('monitor-time',fmtDate(rows[0]?.datetime || rows[0]?.source_datetime));
+  $('station-table').innerHTML = rows.length ? rows.map(s=>{
+    const pm=value(s,'PM2.5','pm25'), [status,cls]=statusFor(pm);
+    return `<tr><td><b>${s.station}</b></td><td>${num(pm)}</td><td>${num(value(s,'PM10','pm10'))}</td><td>${num(value(s,'SO2','so2'))}</td><td>${num(value(s,'NO2','no2'))}</td><td>${num(value(s,'CO','co'))}</td><td>${num(value(s,'TEMP','temperature'))}°</td><td><span class="tag ${cls}">${status}</span></td></tr>`;
+  }).join('') : '<tr><td colspan="8">No station data</td></tr>';
+}
+
+async function loadForecast() {
+  const rows = await getJSON('/api/forecast');
+  const latest = latestForecastRows(rows);
+  const vals = latest.map(x=>Number(x.PM25_predicted)).filter(Number.isFinite);
+  const avg = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+  setText('fc-avg',num(avg));setText('fc-max',num(vals.length?Math.max(...vals):null));
+  setText('fc-min',num(vals.length?Math.min(...vals):null));setText('fc-count',latest.length);
+  setText('fc-timestamp',fmtDate(latest[0]?.forecast_datetime));
+  updateChart(detailForecastChart,latest.map(x=>x.station),latest.map(x=>Number(x.PM25_predicted)));
+  $('forecast-table').innerHTML = latest.length ? latest.map(x=>`<tr><td><b>${x.station}</b></td><td>${fmtDate(x.feature_datetime)}</td><td>${fmtDate(x.forecast_datetime)}</td><td>${num(x.PM25_current)}</td><td class="cyan"><b>${num(x.PM25_predicted)}</b></td><td>${x.model||'Ensemble'}</td></tr>`).join('') : '<tr><td colspan="6">No forecast records available</td></tr>';
+  setText('history-pred-count',rows.length);
+}
+
+async function loadHistory() {
+  const rows = await getJSON('/api/history?limit=100');
+  const allStations = [...new Set(rows.map(x=>x.station).filter(Boolean))];
+  setText('history-count',rows.length);
+  setText('history-stations',allStations.length);
+  setText('history-displayed',rows.length);
+  $('history-table').innerHTML = rows.length ? [...rows].reverse().map(x=>`<tr><td>${fmtDate(x.datetime||x.source_datetime)}</td><td>${x.station||'--'}</td><td>${num(value(x,'PM2.5','pm25'))}</td><td>${num(value(x,'PM10','pm10'))}</td><td>${num(value(x,'SO2','so2'))}</td><td>${num(value(x,'NO2','no2'))}</td><td>${num(value(x,'TEMP','temperature'))}</td><td>${num(value(x,'WSPM','wind_speed'))}</td></tr>`).join('') : '<tr><td colspan="8">No history records</td></tr>';
+}
+
+function showPage(page) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+  const titles={overview:'Overview Dashboard',stations:'Station Monitoring',forecast:'AI Forecast Center',analytics:'Model Analytics',history:'Data History'};
+  setText('page-title',titles[page]||'AirSense AI');
+  if(page==='stations') loadStations().catch(showError);
+  if(page==='forecast') loadForecast().catch(showError);
+  if(page==='history') Promise.all([loadHistory(),loadForecast()]).catch(showError);
+}
+function showError(err) {
+  console.error(err);
+  const msg='Unable to load data. Check whether the API server is running.';
+  ['overview-stations','station-table','forecast-table','history-table'].forEach(id=>{
+    if($(id) && $(id).innerHTML.includes('Loading')) $(id).innerHTML=`<tr><td>${msg}</td></tr>`;
+  });
+}
+
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+function tick(){setText('clock',new Date().toLocaleTimeString('vi-VN'))}
+tick();setInterval(tick,1000);
+
+forecastChart=createChart('forecastChart',[],[{label:'PM2.5',data:[],backgroundColor:'#38d9e6',borderRadius:5}],false);
+detailForecastChart=createChart('detailForecastChart',[],[{label:'Predicted PM2.5',data:[],backgroundColor:'#55dda1',borderRadius:5}],false);
+modelChart=createChart('modelChart',['Baseline','Random Forest','Ensemble'],[{label:'MAE',data:[10.0499,9.3498,9.2277],backgroundColor:['#45616e','#579bff','#38d9e6'],borderRadius:5}],false);
+
+async function refresh() {
+  try {
+    await loadOverview();
+    await loadStations();
+    await loadForecast();
+    await loadHistory();
+  } catch(e) { showError(e); console.error(e); }
+}
+refresh();
+setInterval(refresh,30000);
+</script>
+
+<!-- ========================================================
+     AIRSENSE AI - USER ACCOUNT COMPONENT
+========================================================= -->
+
+<style>
+    #account-widget {
+        position: fixed;
+        top: 18px;
+        right: 24px;
+        z-index: 9999;
+        font-family: inherit;
+    }
+
+    #account-trigger {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 14px;
+        border: 1px solid rgba(34, 211, 238, 0.25);
+        border-radius: 12px;
+        background: #101e30;
+        color: #e8f1fb;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    #account-avatar {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#22d3ee,#3b82f6);
+        color: #061525;
+        font-weight: 800;
+    }
+
+    #account-name {
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    #account-username {
+        font-size: 10px;
+        color: #8fa4ba;
+        margin-top: 3px;
+    }
+
+    #account-menu {
+        display: none;
+        position: absolute;
+        top: 55px;
+        right: 0;
+        width: 230px;
+        padding: 8px;
+        border: 1px solid rgba(148,163,184,.18);
+        border-radius: 12px;
+        background: #101e30;
+        box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    }
+
+    #account-menu.show {
+        display: block;
+    }
+
+    .account-menu-item {
+        width: 100%;
+        display: block;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #dce8f5;
+        text-align: left;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .account-menu-item:hover {
+        background: #1b3048;
+    }
+
+    .account-menu-item.logout {
+        color: #fb7185;
+    }
+
+    #account-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0,0,0,.7);
+        backdrop-filter: blur(5px);
+    }
+
+    #account-modal.show {
+        display: flex;
+    }
+
+    .account-modal-content {
+        width: 100%;
+        max-width: 430px;
+        padding: 28px;
+        border: 1px solid rgba(148,163,184,.2);
+        border-radius: 16px;
+        background: #101e30;
+        color: #e8f1fb;
+        box-shadow: 0 20px 70px rgba(0,0,0,.45);
+    }
+
+    .account-modal-content h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .account-modal-content .description {
+        color: #8fa4ba;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+
+    .account-field {
+        margin-bottom: 15px;
+    }
+
+    .account-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #bdcddd;
+        font-size: 12px;
+    }
+
+    .account-field input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid rgba(148,163,184,.2);
+        border-radius: 8px;
+        outline: none;
+        background: #091525;
+        color: white;
+        font-size: 13px;
+    }
+
+    .account-field input:focus {
+        border-color: #22d3ee;
+    }
+
+    .account-action {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(100deg,#22d3ee,#3b82f6);
+        color: #061525;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .account-close {
+        width: 100%;
+        margin-top: 10px;
+        padding: 11px;
+        border: 1px solid rgba(148,163,184,.2);
+        border-radius: 8px;
+        background: transparent;
+        color: #aabbd0;
+        cursor: pointer;
+    }
+
+    #account-feedback {
+        display: none;
+        margin-bottom: 14px;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    #account-feedback.error {
+        display: block;
+        color: #fecdd3;
+        background: rgba(251,113,133,.1);
+    }
+
+    #account-feedback.success {
+        display: block;
+        color: #a7f3d0;
+        background: rgba(52,211,153,.1);
+    }
+
+    @media(max-width: 600px) {
+        #account-widget {
+            top: 10px;
+            right: 10px;
+        }
+
+        #account-name {
+            max-width: 90px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+</style>
+
+
+<!-- ACCOUNT BUTTON -->
+
+<div id="account-widget">
+
+    <button id="account-trigger" type="button">
+
+        <div id="account-avatar">U</div>
+
+        <div style="text-align:left">
+            <div id="account-name">Loading...</div>
+            <div id="account-username">@user</div>
+        </div>
+
+        <span>⌄</span>
+
+    </button>
+
+
+    <!-- DROPDOWN MENU -->
+
+    <div id="account-menu">
+
+        <button
+            class="account-menu-item"
+            id="profile-button"
+            type="button">
+
+            ◉ &nbsp; Thông tin tài khoản
+
+        </button>
+
+        <button
+            class="account-menu-item"
+            id="password-button"
+            type="button">
+
+            ⚙ &nbsp; Đổi mật khẩu
+
+        </button>
+
+        <button
+            class="account-menu-item logout"
+            id="logout-button"
+            type="button">
+
+            ↪ &nbsp; Đăng xuất
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ACCOUNT MODAL -->
+
+<div id="account-modal">
+
+    <div class="account-modal-content">
+
+        <h2 id="account-modal-title">Tài khoản</h2>
+
+        <p class="description" id="account-modal-description">
+            Thông tin tài khoản AirSense AI.
+        </p>
+
+        <div id="account-feedback"></div>
+
+        <!-- PROFILE -->
+
+        <div id="profile-content">
+
+            <div class="account-field">
+                <label>Họ và tên</label>
+                <input id="profile-fullname" readonly>
+            </div>
+
+            <div class="account-field">
+                <label>Tên đăng nhập</label>
+                <input id="profile-username" readonly>
+            </div>
+
+            <div class="account-field">
+                <label>Ngày tạo tài khoản</label>
+                <input id="profile-created" readonly>
+            </div>
+
+        </div>
+
+
+        <!-- CHANGE PASSWORD -->
+
+        <form id="password-form" style="display:none">
+
+            <div class="account-field">
+                <label>Mật khẩu hiện tại</label>
+                <input
+                    type="password"
+                    id="current-password"
+                    autocomplete="current-password"
+                    required>
+            </div>
+
+            <div class="account-field">
+                <label>Mật khẩu mới</label>
+                <input
+                    type="password"
+                    id="new-password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <div class="account-field">
+                <label>Xác nhận mật khẩu mới</label>
+                <input
+                    type="password"
+                    id="confirm-new-password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <button class="account-action" type="submit">
+                CẬP NHẬT MẬT KHẨU
+            </button>
+
+        </form>
+
+
+        <button
+            class="account-close"
+            id="account-close"
+            type="button">
+
+            Đóng
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+(() => {
+
+    // =====================================================
+    // 1. DOM ELEMENTS
+    // =====================================================
+
+    const widget = document.getElementById("account-widget");
+
+    const trigger = document.getElementById("account-trigger");
+
+    const menu = document.getElementById("account-menu");
+
+    const modal = document.getElementById("account-modal");
+
+    const feedback = document.getElementById("account-feedback");
+
+    const profileContent = document.getElementById("profile-content");
+
+    const passwordForm = document.getElementById("password-form");
+
+
+    let currentUser = null;
+
+
+    // =====================================================
+    // 2. API HELPER
+    // =====================================================
+
+    async function accountAPI(path, options = {}) {
+
+        const response = await fetch(path, {
+            credentials: "same-origin",
+            ...options
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch {
+            result = {};
+        }
+
+        if (response.status === 401) {
+
+            window.location.replace("/");
+
+            throw new Error("Phiên đăng nhập đã hết hạn.");
+
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.detail || "Có lỗi xảy ra."
+            );
+
+        }
+
+        return result;
+
+    }
+
+
+    // =====================================================
+    // 3. LOAD USER PROFILE
+    // =====================================================
+
+    async function loadAccount() {
+
+        try {
+
+            const result = await accountAPI("/auth/me");
+
+            currentUser = result.user;
+
+            const fullName = currentUser.full_name;
+
+            const username = currentUser.username;
+
+            document.getElementById("account-name").textContent =
+                fullName;
+
+            document.getElementById("account-username").textContent =
+                "@" + username;
+
+            document.getElementById("account-avatar").textContent =
+                fullName.charAt(0).toUpperCase();
+
+        } catch (error) {
+
+            console.error("Account loading error:", error);
+
+        }
+
+    }
+
+
+    // =====================================================
+    // 4. SHOW FEEDBACK
+    // =====================================================
+
+    function showFeedback(message, type) {
+
+        feedback.textContent = message;
+
+        feedback.className = type;
+
+    }
+
+
+    function hideFeedback() {
+
+        feedback.textContent = "";
+
+        feedback.className = "";
+
+    }
+
+
+    // =====================================================
+    // 5. OPEN MODAL
+    // =====================================================
+
+    function openModal(mode) {
+
+        modal.classList.add("show");
+
+        hideFeedback();
+
+        if (mode === "profile") {
+
+            document.getElementById("account-modal-title").textContent =
+                "Thông tin tài khoản";
+
+            document.getElementById("account-modal-description").textContent =
+                "Thông tin cá nhân của bạn trên AirSense AI.";
+
+            profileContent.style.display = "block";
+
+            passwordForm.style.display = "none";
+
+            if (currentUser) {
+
+                document.getElementById("profile-fullname").value =
+                    currentUser.full_name;
+
+                document.getElementById("profile-username").value =
+                    currentUser.username;
+
+                document.getElementById("profile-created").value =
+                    currentUser.created_at || "Không có thông tin";
+
+            }
+
+        } else {
+
+            document.getElementById("account-modal-title").textContent =
+                "Đổi mật khẩu";
+
+            document.getElementById("account-modal-description").textContent =
+                "Nhập mật khẩu hiện tại và mật khẩu mới.";
+
+            profileContent.style.display = "none";
+
+            passwordForm.style.display = "block";
+
+            passwordForm.reset();
+
+        }
+
+    }
+
+
+    // =====================================================
+    // 6. MENU EVENTS
+    // =====================================================
+
+    trigger.addEventListener("click", function(event) {
+
+        event.stopPropagation();
+
+        menu.classList.toggle("show");
+
+    });
+
+
+    document.addEventListener("click", function(event) {
+
+        if (!widget.contains(event.target)) {
+
+            menu.classList.remove("show");
+
+        }
+
+    });
+
+
+    document.getElementById("profile-button").addEventListener(
+        "click",
+        function() {
+
+            menu.classList.remove("show");
+
+            openModal("profile");
+
+        }
+    );
+
+
+    document.getElementById("password-button").addEventListener(
+        "click",
+        function() {
+
+            menu.classList.remove("show");
+
+            openModal("password");
+
+        }
+    );
+
+
+    // =====================================================
+    // 7. CLOSE MODAL
+    // =====================================================
+
+    document.getElementById("account-close").addEventListener(
+        "click",
+        function() {
+
+            modal.classList.remove("show");
+
+        }
+    );
+
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+
+            modal.classList.remove("show");
+
+        }
+
+    });
+
+
+    // =====================================================
+    // 8. CHANGE PASSWORD
+    // =====================================================
+
+    passwordForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        hideFeedback();
+
+        const currentPassword =
+            document.getElementById("current-password").value;
+
+        const newPassword =
+            document.getElementById("new-password").value;
+
+        const confirmPassword =
+            document.getElementById("confirm-new-password").value;
+
+        if (newPassword !== confirmPassword) {
+
+            showFeedback(
+                "Mật khẩu xác nhận không khớp.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (newPassword.length < 8) {
+
+            showFeedback(
+                "Mật khẩu mới phải có ít nhất 8 ký tự.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        const button = passwordForm.querySelector("button");
+
+        button.disabled = true;
+
+        button.textContent = "ĐANG CẬP NHẬT...";
+
+        try {
+
+            const result = await accountAPI(
+                "/auth/change-password",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        current_password: currentPassword,
+
+                        new_password: newPassword,
+
+                        confirm_password: confirmPassword
+
+                    })
+                }
+            );
+
+            showFeedback(
+                result.message +
+                " Bạn sẽ được chuyển về trang đăng nhập.",
+                "success"
+            );
+
+            setTimeout(() => {
+
+                window.location.replace("/");
+
+            }, 1500);
+
+        } catch (error) {
+
+            showFeedback(error.message, "error");
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent = "CẬP NHẬT MẬT KHẨU";
+
+        }
+
+    });
+
+
+    // =====================================================
+    // 9. LOGOUT
+    // =====================================================
+
+    document.getElementById("logout-button").addEventListener(
+        "click",
+        async function() {
+
+            menu.classList.remove("show");
+
+            const confirmed = confirm(
+                "Bạn có chắc chắn muốn đăng xuất?"
+            );
+
+            if (!confirmed) return;
+
+            try {
+
+                await accountAPI("/auth/logout", {
+                    method: "POST"
+                });
+
+                window.location.replace("/");
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+    );
+
+
+    // =====================================================
+    // 10. INITIALIZE
+    // =====================================================
+
+    loadAccount();
+
+})();
+</script>
+
+</body>
+</html>
