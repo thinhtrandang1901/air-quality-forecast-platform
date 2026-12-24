@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AirSense AI | Air Quality Intelligence</title>
+<title>AirSense AI | Hệ thống trí tuệ chất lượng không khí</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -111,131 +111,131 @@ tr:last-child td{border-bottom:0}
 <aside class="sidebar">
   <div class="brand">
     <div class="logo">A</div>
-    <div class="brand-text"><div class="brand-name">AirSense AI</div><div class="brand-sub">ENVIRONMENTAL INTELLIGENCE</div></div>
+    <div class="brand-text"><div class="brand-name">AirSense AI</div><div class="brand-sub">TRÍ TUỆ MÔI TRƯỜNG</div></div>
   </div>
-  <div class="nav-label">WORKSPACE</div>
-  <div class="nav active" data-page="overview"><span class="nav-icon">◫</span><span>Overview</span></div>
-  <div class="nav" data-page="stations"><span class="nav-icon">⌖</span><span>Station Monitoring</span></div>
-  <div class="nav" data-page="forecast"><span class="nav-icon">⌁</span><span>AI Forecast</span></div>
-  <div class="nav" data-page="analytics"><span class="nav-icon">▥</span><span>Model Analytics</span></div>
-  <div class="nav" data-page="history"><span class="nav-icon">◷</span><span>Data History</span></div>
+  <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+  <div class="nav active" data-page="overview"><span class="nav-icon">◫</span><span>Tổng quan</span></div>
+  <div class="nav" data-page="stations"><span class="nav-icon">⌖</span><span>Giám sát trạm đo</span></div>
+  <div class="nav" data-page="forecast"><span class="nav-icon">⌁</span><span>Dự báo AI</span></div>
+  <div class="nav" data-page="analytics"><span class="nav-icon">▥</span><span>Phân tích mô hình</span></div>
+  <div class="nav" data-page="history"><span class="nav-icon">◷</span><span>Lịch sử dữ liệu</span></div>
   <div class="sidebar-bottom">
     <div class="status-box">
-      <div class="status-line"><i class="dot"></i> API SYSTEM ONLINE</div>
-      <div class="status-note">AirSense AI · Beijing monitoring platform</div>
+      <div class="status-line"><i class="dot"></i> HỆ THỐNG API ĐANG HOẠT ĐỘNG</div>
+      <div class="status-note">AirSense AI · Nền tảng giám sát Bắc Kinh</div>
     </div>
   </div>
 </aside>
 
 <main class="main">
 <header class="topbar">
-  <div><div class="eyebrow">AIR QUALITY INTELLIGENCE PLATFORM</div><h1 id="page-title">Overview Dashboard</h1></div>
-  <div class="top-right"><div class="live-pill"><i class="dot"></i> SYSTEM ONLINE</div><div class="time" id="clock">--:--:--</div></div>
+  <div><div class="eyebrow">NỀN TẢNG TRÍ TUỆ CHẤT LƯỢNG KHÔNG KHÍ</div><h1 id="page-title">Bảng điều khiển tổng quan</h1></div>
+  <div class="top-right"><div class="live-pill"><i class="dot"></i> HỆ THỐNG ĐANG HOẠT ĐỘNG</div><div class="time" id="clock">--:--:--</div></div>
 </header>
 
 <section class="section active" id="overview">
   <div class="cards">
-    <div class="card"><div class="metric-top"><span class="metric-label">Average PM2.5</span><span class="metric-icon">◉</span></div><div class="metric-value cyan" id="avg-pm25">--</div><div class="metric-foot">µg/m³ · Latest observation</div></div>
-    <div class="card"><div class="metric-top"><span class="metric-label">Average PM10</span><span class="metric-icon">◌</span></div><div class="metric-value green" id="avg-pm10">--</div><div class="metric-foot">µg/m³ · Latest observation</div></div>
-    <div class="card"><div class="metric-top"><span class="metric-label">Monitoring Stations</span><span class="metric-icon">⌖</span></div><div class="metric-value blue" id="station-count">--</div><div class="metric-foot">Beijing observation network</div></div>
-    <div class="card"><div class="metric-top"><span class="metric-label">Forecast PM2.5</span><span class="metric-icon">⌁</span></div><div class="metric-value orange" id="forecast-avg">--</div><div class="metric-foot">µg/m³ · Next-hour prediction</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label">PM2.5 trung bình</span><span class="metric-icon">◉</span></div><div class="metric-value cyan" id="avg-pm25">--</div><div class="metric-foot">µg/m³ · Số liệu quan trắc mới nhất</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label">PM10 trung bình</span><span class="metric-icon">◌</span></div><div class="metric-value green" id="avg-pm10">--</div><div class="metric-foot">µg/m³ · Số liệu quan trắc mới nhất</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label">Số trạm quan trắc</span><span class="metric-icon">⌖</span></div><div class="metric-value blue" id="station-count">--</div><div class="metric-foot">Mạng lưới quan trắc Bắc Kinh</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label">PM2.5 dự báo</span><span class="metric-icon">⌁</span></div><div class="metric-value orange" id="forecast-avg">--</div><div class="metric-foot">µg/m³ · Dự báo giờ tiếp theo</div></div>
   </div>
 
   <div class="grid-main">
     <div class="card">
-      <div class="card-title"><h3>PM2.5 FORECAST BY STATION</h3><span id="forecast-time">Latest forecast</span></div>
+      <div class="card-title"><h3>DỰ BÁO PM2.5 THEO TRẠM</h3><span id="forecast-time">Dự báo mới nhất</span></div>
       <div class="chart-wrap"><canvas id="forecastChart"></canvas></div>
     </div>
     <div class="card">
-      <div class="card-title"><h3>MODEL PERFORMANCE</h3><span>Ensemble Learning</span></div>
+      <div class="card-title"><h3>HIỆU SUẤT MÔ HÌNH</h3><span>Học kết hợp</span></div>
       <div class="model-grid" style="grid-template-columns:1fr">
-        <div class="model-stat"><label>MEAN ABSOLUTE ERROR</label><strong class="cyan">9.24</strong><label>µg/m³ · MAE</label></div>
-        <div class="model-stat"><label>ROOT MEAN SQUARED ERROR</label><strong class="green">17.83</strong><label>µg/m³ · RMSE</label></div>
-        <div class="model-stat"><label>COEFFICIENT OF DETERMINATION</label><strong class="blue">95.41%</strong><label>R² score</label></div>
+        <div class="model-stat"><label>SAI SỐ TUYỆT ĐỐI TRUNG BÌNH</label><strong class="cyan">9.24</strong><label>µg/m³ · MAE</label></div>
+        <div class="model-stat"><label>CĂN SAI SỐ BÌNH PHƯƠNG TRUNG BÌNH</label><strong class="green">17.83</strong><label>µg/m³ · RMSE</label></div>
+        <div class="model-stat"><label>HỆ SỐ XÁC ĐỊNH</label><strong class="blue">95.41%</strong><label>R² score</label></div>
       </div>
     </div>
   </div>
 
-  <div class="section-head"><div><h2>Station Overview</h2><p>Latest available observations across the monitoring network</p></div></div>
-  <div class="card"><div class="station-grid" id="overview-stations"><div class="empty">Loading station data...</div></div></div>
-  <div class="note">Data context: the realtime simulator replays historical Beijing observations. Values shown are simulated incoming observations, not measurements of today's air quality.</div>
+  <div class="section-head"><div><h2>Tổng quan các trạm đo</h2><p>Số liệu quan trắc mới nhất trên toàn mạng lưới</p></div></div>
+  <div class="card"><div class="station-grid" id="overview-stations"><div class="empty">Đang tải dữ liệu trạm...</div></div></div>
+  <div class="note">Thông tin dữ liệu: Hệ thống mô phỏng phát lại dữ liệu quan trắc lịch sử tại Bắc Kinh. Các giá trị hiển thị là dữ liệu mô phỏng, không phải số đo chất lượng không khí thực tế hôm nay.</div>
 </section>
 
 <section class="section" id="stations">
-  <div class="section-head"><div><h2>Monitoring Network</h2><p>Air quality observations from 12 Beijing stations</p></div></div>
+  <div class="section-head"><div><h2>Mạng lưới quan trắc</h2><p>Dữ liệu chất lượng không khí từ 12 trạm tại Bắc Kinh</p></div></div>
   <div class="cards" style="margin-bottom:15px">
-    <div class="card"><div class="metric-label">Stations reporting</div><div class="metric-value cyan" id="monitor-count">--</div></div>
-    <div class="card"><div class="metric-label">Network average PM2.5</div><div class="metric-value green" id="monitor-pm25">--</div></div>
-    <div class="card"><div class="metric-label">Network average PM10</div><div class="metric-value blue" id="monitor-pm10">--</div></div>
-    <div class="card"><div class="metric-label">Latest data timestamp</div><div class="metric-value orange" style="font-size:15px" id="monitor-time">--</div></div>
+    <div class="card"><div class="metric-label">Số trạm đang báo cáo</div><div class="metric-value cyan" id="monitor-count">--</div></div>
+    <div class="card"><div class="metric-label">PM2.5 trung bình toàn mạng lưới</div><div class="metric-value green" id="monitor-pm25">--</div></div>
+    <div class="card"><div class="metric-label">PM10 trung bình toàn mạng lưới</div><div class="metric-value blue" id="monitor-pm10">--</div></div>
+    <div class="card"><div class="metric-label">Thời điểm dữ liệu mới nhất</div><div class="metric-value orange" style="font-size:15px" id="monitor-time">--</div></div>
   </div>
   <div class="card" style="margin-bottom:15px">
     <div class="card-title">
-      <h3>BEIJING MONITORING NETWORK MAP</h3>
-      <span>12 monitoring stations</span>
+      <h3>BẢN ĐỒ MẠNG LƯỚI QUAN TRẮC BẮC KINH</h3>
+      <span>12 trạm quan trắc</span>
     </div>
     <div class="map-legend" style="margin-bottom:13px">
-      <span><i class="map-dot" style="background:#55dda1"></i>Good ? 35</span>
-      <span><i class="map-dot" style="background:#ffb45c"></i>Moderate 36?75</span>
-      <span><i class="map-dot" style="background:#ff727c"></i>High > 75</span>
+      <span><i class="map-dot" style="background:#55dda1"></i>Tốt ? 35</span>
+      <span><i class="map-dot" style="background:#ffb45c"></i>Trung bình 36?75</span>
+      <span><i class="map-dot" style="background:#ff727c"></i>Cao > 75</span>
     </div>
     <div id="station-map" class="station-map"></div>
-    <div class="note">Marker colors represent the latest PM2.5 observation. Select a marker to view station details. Map coordinates are based on published Beijing monitoring-station locations.</div>
+    <div class="note">Màu sắc điểm đánh dấu thể hiện nồng độ PM2.5 quan trắc mới nhất. Chọn một điểm đánh dấu để xem thông tin chi tiết của trạm. Tọa độ bản đồ dựa trên vị trí các trạm quan trắc tại Bắc Kinh đã được công bố.</div>
   </div>
-  <div class="card"><div class="card-title"><h3>STATION DETAILS</h3><span>Latest observation per station</span></div>
-    <div class="table-wrap"><table><thead><tr><th>STATION</th><th>PM2.5</th><th>PM10</th><th>SO₂</th><th>NO₂</th><th>CO</th><th>TEMP</th><th>STATUS</th></tr></thead><tbody id="station-table"><tr><td colspan="8">Loading...</td></tr></tbody></table></div>
+  <div class="card"><div class="card-title"><h3>CHI TIẾT CÁC TRẠM</h3><span>Số liệu quan trắc mới nhất của từng trạm</span></div>
+    <div class="table-wrap"><table><thead><tr><th>TRẠM ĐO</th><th>PM2.5</th><th>PM10</th><th>SO₂</th><th>NO₂</th><th>CO</th><th>TEMP</th><th>TRẠNG THÁI</th></tr></thead><tbody id="station-table"><tr><td colspan="8">Đang tải...</td></tr></tbody></table></div>
   </div>
 </section>
 
 <section class="section" id="forecast">
-  <div class="section-head"><div><h2>AI Forecast Center</h2><p>Next-hour PM2.5 predictions generated by the ensemble model</p></div></div>
+  <div class="section-head"><div><h2>Trung tâm dự báo AI</h2><p>Dự báo PM2.5 cho giờ tiếp theo bằng mô hình học kết hợp</p></div></div>
   <div class="cards">
-    <div class="card"><div class="metric-label">Forecast average</div><div class="metric-value cyan" id="fc-avg">--</div><div class="metric-foot">µg/m³</div></div>
-    <div class="card"><div class="metric-label">Highest prediction</div><div class="metric-value orange" id="fc-max">--</div><div class="metric-foot">µg/m³</div></div>
-    <div class="card"><div class="metric-label">Lowest prediction</div><div class="metric-value green" id="fc-min">--</div><div class="metric-foot">µg/m³</div></div>
-    <div class="card"><div class="metric-label">Stations forecasted</div><div class="metric-value blue" id="fc-count">--</div><div class="metric-foot">Station-level predictions</div></div>
+    <div class="card"><div class="metric-label">Giá trị dự báo trung bình</div><div class="metric-value cyan" id="fc-avg">--</div><div class="metric-foot">µg/m³</div></div>
+    <div class="card"><div class="metric-label">Dự báo cao nhất</div><div class="metric-value orange" id="fc-max">--</div><div class="metric-foot">µg/m³</div></div>
+    <div class="card"><div class="metric-label">Giá trị dự báo thấp nhất</div><div class="metric-value green" id="fc-min">--</div><div class="metric-foot">µg/m³</div></div>
+    <div class="card"><div class="metric-label">Số trạm được dự báo</div><div class="metric-value blue" id="fc-count">--</div><div class="metric-foot">Dự báo theo từng trạm</div></div>
   </div>
-  <div class="card" style="margin-top:15px"><div class="card-title"><h3>NEXT-HOUR PM2.5 PREDICTIONS</h3><span id="fc-timestamp">--</span></div><div class="chart-wrap"><canvas id="detailForecastChart"></canvas></div></div>
-  <div class="card" style="margin-top:15px"><div class="card-title"><h3>FORECAST DETAILS</h3><span>Ensemble model output</span></div><div class="table-wrap"><table><thead><tr><th>STATION</th><th>INPUT TIME</th><th>FORECAST TIME</th><th>CURRENT PM2.5</th><th>PREDICTED PM2.5</th><th>MODEL</th></tr></thead><tbody id="forecast-table"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div>
-  <div class="note">The model predicts PM2.5 for the next hour based on the latest available station features. Forecast timestamps follow the historical simulator timeline.</div>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>DỰ BÁO PM2.5 CHO GIỜ TIẾP THEO</h3><span id="fc-timestamp">--</span></div><div class="chart-wrap"><canvas id="detailForecastChart"></canvas></div></div>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>CHI TIẾT DỰ BÁO</h3><span>Kết quả mô hình học kết hợp</span></div><div class="table-wrap"><table><thead><tr><th>TRẠM ĐO</th><th>THỜI ĐIỂM ĐẦU VÀO</th><th>THỜI ĐIỂM DỰ BÁO</th><th>PM2.5 HIỆN TẠI</th><th>PM2.5 DỰ BÁO</th><th>MÔ HÌNH</th></tr></thead><tbody id="forecast-table"><tr><td colspan="6">Đang tải...</td></tr></tbody></table></div></div>
+  <div class="note">Mô hình dự báo PM2.5 cho giờ tiếp theo dựa trên các đặc trưng mới nhất của từng trạm. Thời gian dự báo tuân theo dòng thời gian của dữ liệu mô phỏng lịch sử.</div>
 </section>
 
 <section class="section" id="analytics">
-  <div class="section-head"><div><h2>Model Analytics</h2><p>Evaluation results on the chronological test dataset</p></div></div>
+  <div class="section-head"><div><h2>Phân tích mô hình</h2><p>Kết quả đánh giá trên tập dữ liệu kiểm tra theo trình tự thời gian</p></div></div>
   <div class="cards">
-    <div class="card"><div class="metric-label">MAE</div><div class="metric-value cyan">9.2427</div><div class="metric-foot">Lower is better</div></div>
-    <div class="card"><div class="metric-label">RMSE</div><div class="metric-value green">17.8289</div><div class="metric-foot">Lower is better</div></div>
-    <div class="card"><div class="metric-label">R² Score</div><div class="metric-value blue">0.9541</div><div class="metric-foot">Higher is better</div></div>
-    <div class="card"><div class="metric-label">Input features</div><div class="metric-value orange">53</div><div class="metric-foot">Engineered features</div></div>
+    <div class="card"><div class="metric-label">MAE</div><div class="metric-value cyan">9.2427</div><div class="metric-foot">Giá trị càng thấp càng tốt</div></div>
+    <div class="card"><div class="metric-label">RMSE</div><div class="metric-value green">17.8289</div><div class="metric-foot">Giá trị càng thấp càng tốt</div></div>
+    <div class="card"><div class="metric-label">R² Score</div><div class="metric-value blue">0.9541</div><div class="metric-foot">Caoer is better</div></div>
+    <div class="card"><div class="metric-label">Số đặc trưng đầu vào</div><div class="metric-value orange">53</div><div class="metric-foot">Đặc trưng được xây dựng</div></div>
   </div>
   <div class="two-col" style="margin-top:15px">
-    <div class="card"><div class="card-title"><h3>MODEL COMPARISON</h3><span>Common test subset</span></div><div class="chart-wrap small"><canvas id="modelChart"></canvas></div></div>
-    <div class="card"><div class="card-title"><h3>ENSEMBLE ARCHITECTURE</h3><span>Voting Regressor</span></div>
-      <div class="model-stat" style="margin-bottom:10px"><label>MODEL 01</label><strong style="font-size:17px">Random Forest</strong></div>
-      <div class="model-stat" style="margin-bottom:10px"><label>MODEL 02</label><strong style="font-size:17px">Extra Trees</strong></div>
-      <div class="model-stat"><label>MODEL 03</label><strong style="font-size:17px">HistGradientBoosting</strong></div>
+    <div class="card"><div class="card-title"><h3>SO SÁNH MÔ HÌNH</h3><span>Tập kiểm tra chung</span></div><div class="chart-wrap small"><canvas id="modelChart"></canvas></div></div>
+    <div class="card"><div class="card-title"><h3>KIẾN TRÚC MÔ HÌNH KẾT HỢP</h3><span>Bộ hồi quy bỏ phiếu</span></div>
+      <div class="model-stat" style="margin-bottom:10px"><label>MÔ HÌNH 01</label><strong style="font-size:17px">Rừng ngẫu nhiên</strong></div>
+      <div class="model-stat" style="margin-bottom:10px"><label>MÔ HÌNH 02</label><strong style="font-size:17px">Cây cực ngẫu nhiên</strong></div>
+      <div class="model-stat"><label>MÔ HÌNH 03</label><strong style="font-size:17px">HistGradientBoosting</strong></div>
     </div>
   </div>
-  <div class="card" style="margin-top:15px"><div class="card-title"><h3>EVALUATION METRICS</h3><span>Test-set performance</span></div><div class="table-wrap"><table><thead><tr><th>MODEL</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead><tbody>
-    <tr><td>Baseline</td><td>10.0499</td><td>19.6321</td><td>0.9444</td></tr>
-    <tr><td>Random Forest</td><td>9.3498</td><td>17.9947</td><td>0.9533</td></tr>
-    <tr><td><b class="cyan">Ensemble Learning</b></td><td>9.2277</td><td>17.8061</td><td>0.9543</td></tr>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>CÁC CHỈ SỐ ĐÁNH GIÁ</h3><span>Hiệu suất trên tập kiểm tra</span></div><div class="table-wrap"><table><thead><tr><th>MÔ HÌNH</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead><tbody>
+    <tr><td>Mô hình cơ sở</td><td>10.0499</td><td>19.6321</td><td>0.9444</td></tr>
+    <tr><td>Rừng ngẫu nhiên</td><td>9.3498</td><td>17.9947</td><td>0.9533</td></tr>
+    <tr><td><b class="cyan">Học kết hợp</b></td><td>9.2277</td><td>17.8061</td><td>0.9543</td></tr>
   </tbody></table></div></div>
-  <div class="note">Evaluation metrics above are from the common-subset model comparison. The headline model metrics use the full test set. Small differences are expected because the evaluation subsets differ.</div>
+  <div class="note">Các chỉ số trên được tính từ tập dữ liệu kiểm tra chung để so sánh mô hình. Chỉ số tổng quan của mô hình sử dụng toàn bộ tập kiểm tra. Có thể xuất hiện chênh lệch nhỏ do phạm vi dữ liệu đánh giá khác nhau.</div>
 </section>
 
 <section class="section" id="history">
-  <div class="section-head"><div><h2>Data History</h2><p>Historical observations and stored model predictions</p></div></div>
+  <div class="section-head"><div><h2>Lịch sử dữ liệu</h2><p>Dữ liệu quan trắc lịch sử và kết quả dự báo đã lưu</p></div></div>
   <div class="cards">
-    <div class="card"><div class="metric-label">Observation records loaded</div><div class="metric-value cyan" id="history-count">--</div></div>
-    <div class="card"><div class="metric-label">Prediction records</div><div class="metric-value green" id="history-pred-count">--</div></div>
-    <div class="card"><div class="metric-label">Unique stations</div><div class="metric-value blue" id="history-stations">--</div></div>
-    <div class="card"><div class="metric-label">Displayed records</div><div class="metric-value orange" id="history-displayed">--</div></div>
+    <div class="card"><div class="metric-label">Số bản ghi quan trắc đã tải</div><div class="metric-value cyan" id="history-count">--</div></div>
+    <div class="card"><div class="metric-label">Số bản ghi dự báo</div><div class="metric-value green" id="history-pred-count">--</div></div>
+    <div class="card"><div class="metric-label">Số trạm riêng biệt</div><div class="metric-value blue" id="history-stations">--</div></div>
+    <div class="card"><div class="metric-label">Số bản ghi hiển thị</div><div class="metric-value orange" id="history-displayed">--</div></div>
   </div>
-  <div class="card" style="margin-top:15px"><div class="card-title"><h3>RECENT OBSERVATIONS</h3><span>Latest 100 records</span></div><div class="table-wrap"><table><thead><tr><th>DATETIME</th><th>STATION</th><th>PM2.5</th><th>PM10</th><th>SO₂</th><th>NO₂</th><th>TEMP</th><th>WIND SPEED</th></tr></thead><tbody id="history-table"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></div>
+  <div class="card" style="margin-top:15px"><div class="card-title"><h3>DỮ LIỆU QUAN TRẮC GẦN ĐÂY</h3><span>100 bản ghi mới nhất</span></div><div class="table-wrap"><table><thead><tr><th>THỜI GIAN</th><th>TRẠM ĐO</th><th>PM2.5</th><th>PM10</th><th>SO₂</th><th>NO₂</th><th>TEMP</th><th>TỐC ĐỘ GIÓ</th></tr></thead><tbody id="history-table"><tr><td colspan="8">Đang tải...</td></tr></tbody></table></div></div>
 </section>
 
-<div class="footer">AIRSENSE AI · AIR QUALITY FORECAST PLATFORM · BEIJING MULTI-SITE DATASET</div>
+<div class="footer">AIRSENSE AI · NỀN TẢNG DỰ BÁO CHẤT LƯỢNG KHÔNG KHÍ · BỘ DỮ LIỆU NHIỀU TRẠM BẮC KINH</div>
 </main>
 </div>
 
@@ -251,10 +251,10 @@ const value = (obj, ...keys) => {
 const fmtDate = d => d ? String(d).replace('T',' ').slice(0,19) : '--';
 const statusFor = v => {
   const n = Number(v);
-  if (!Number.isFinite(n)) return ['Unknown',''];
-  if (n <= 35) return ['Good',''];
-  if (n <= 75) return ['Moderate','warn'];
-  return ['High','bad'];
+  if (!Number.isFinite(n)) return ['Không xác định',''];
+  if (n <= 35) return ['Tốt',''];
+  if (n <= 75) return ['Trung bình','warn'];
+  return ['Cao','bad'];
 };
 async function getJSON(path) {
   const response = await fetch(API + path);
@@ -301,7 +301,7 @@ async function loadOverview() {
     const pm = value(s,'PM2.5','pm25');
     const pct = Math.min(100,Math.max(2,(Number(pm)||0)/150*100));
     return `<div class="station"><div class="station-name">${s.station}</div><div class="station-value cyan">${num(pm)}</div><div class="station-unit">PM2.5 · µg/m³</div><div class="station-bar"><i style="width:${pct}%"></i></div></div>`;
-  }).join('') : '<div class="empty">No station data available</div>';
+  }).join('') : '<div class="empty">Chưa có dữ liệu trạm đo</div>';
 }
 
 function latestForecastRows(rows) {
@@ -313,7 +313,7 @@ function latestForecastRows(rows) {
 
 
 // Coordinates: Beijing Multi-Site Air-Quality monitoring stations
-const STATION_COORDS = {
+const TRẠM ĐO_COORDS = {
   Aotizhongxin: [39.982, 116.397],
   Changping: [40.217, 116.230],
   Dingling: [40.292, 116.220],
@@ -356,7 +356,7 @@ function renderStationMap(rows) {
   stationMarkers = [];
 
   rows.forEach(s => {
-    const coords = STATION_COORDS[s.station];
+    const coords = TRẠM ĐO_COORDS[s.station];
     if (!coords) return;
 
     const pm = value(s, 'PM2.5', 'pm25');
@@ -376,7 +376,7 @@ function renderStationMap(rows) {
       <b>${s.station}</b><br>
       PM2.5: <b>${num(pm)} ?g/m?</b><br>
       PM10: ${num(pm10)} ?g/m?<br>
-      Status: <b>${status}</b><br>
+      Trạng thái: <b>${status}</b><br>
       Updated: ${fmtDate(s.datetime || s.source_datetime)}
     `);
 
@@ -398,7 +398,7 @@ async function loadStations() {
   $('station-table').innerHTML = rows.length ? rows.map(s=>{
     const pm=value(s,'PM2.5','pm25'), [status,cls]=statusFor(pm);
     return `<tr><td><b>${s.station}</b></td><td>${num(pm)}</td><td>${num(value(s,'PM10','pm10'))}</td><td>${num(value(s,'SO2','so2'))}</td><td>${num(value(s,'NO2','no2'))}</td><td>${num(value(s,'CO','co'))}</td><td>${num(value(s,'TEMP','temperature'))}°</td><td><span class="tag ${cls}">${status}</span></td></tr>`;
-  }).join('') : '<tr><td colspan="8">No station data</td></tr>';
+  }).join('') : '<tr><td colspan="8">Chưa có dữ liệu trạm đo</td></tr>';
 }
 
 async function loadForecast() {
@@ -410,7 +410,7 @@ async function loadForecast() {
   setText('fc-min',num(vals.length?Math.min(...vals):null));setText('fc-count',latest.length);
   setText('fc-timestamp',fmtDate(latest[0]?.forecast_datetime));
   updateChart(detailForecastChart,latest.map(x=>x.station),latest.map(x=>Number(x.PM25_predicted)));
-  $('forecast-table').innerHTML = latest.length ? latest.map(x=>`<tr><td><b>${x.station}</b></td><td>${fmtDate(x.feature_datetime)}</td><td>${fmtDate(x.forecast_datetime)}</td><td>${num(x.PM25_current)}</td><td class="cyan"><b>${num(x.PM25_predicted)}</b></td><td>${x.model||'Ensemble'}</td></tr>`).join('') : '<tr><td colspan="6">No forecast records available</td></tr>';
+  $('forecast-table').innerHTML = latest.length ? latest.map(x=>`<tr><td><b>${x.station}</b></td><td>${fmtDate(x.feature_datetime)}</td><td>${fmtDate(x.forecast_datetime)}</td><td>${num(x.PM25_current)}</td><td class="cyan"><b>${num(x.PM25_predicted)}</b></td><td>${x.model||'Mô hình kết hợp'}</td></tr>`).join('') : '<tr><td colspan="6">Chưa có dữ liệu dự báo</td></tr>';
   setText('history-pred-count',rows.length);
 }
 
@@ -420,13 +420,13 @@ async function loadHistory() {
   setText('history-count',rows.length);
   setText('history-stations',allStations.length);
   setText('history-displayed',rows.length);
-  $('history-table').innerHTML = rows.length ? [...rows].reverse().map(x=>`<tr><td>${fmtDate(x.datetime||x.source_datetime)}</td><td>${x.station||'--'}</td><td>${num(value(x,'PM2.5','pm25'))}</td><td>${num(value(x,'PM10','pm10'))}</td><td>${num(value(x,'SO2','so2'))}</td><td>${num(value(x,'NO2','no2'))}</td><td>${num(value(x,'TEMP','temperature'))}</td><td>${num(value(x,'WSPM','wind_speed'))}</td></tr>`).join('') : '<tr><td colspan="8">No history records</td></tr>';
+  $('history-table').innerHTML = rows.length ? [...rows].reverse().map(x=>`<tr><td>${fmtDate(x.datetime||x.source_datetime)}</td><td>${x.station||'--'}</td><td>${num(value(x,'PM2.5','pm25'))}</td><td>${num(value(x,'PM10','pm10'))}</td><td>${num(value(x,'SO2','so2'))}</td><td>${num(value(x,'NO2','no2'))}</td><td>${num(value(x,'TEMP','temperature'))}</td><td>${num(value(x,'WSPM','wind_speed'))}</td></tr>`).join('') : '<tr><td colspan="8">Chưa có dữ liệu lịch sử</td></tr>';
 }
 
 function showPage(page) {
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));
   document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
-  const titles={overview:'Overview Dashboard',stations:'Station Monitoring',forecast:'AI Forecast Center',analytics:'Model Analytics',history:'Data History'};
+  const titles={overview:'Bảng điều khiển tổng quan',stations:'Giám sát trạm đo',forecast:'Trung tâm dự báo AI',analytics:'Phân tích mô hình',history:'Lịch sử dữ liệu'};
   setText('page-title',titles[page]||'AirSense AI');
   if(page==='stations') loadStations().catch(showError);
   if(page==='forecast') loadForecast().catch(showError);
@@ -434,9 +434,9 @@ function showPage(page) {
 }
 function showError(err) {
   console.error(err);
-  const msg='Unable to load data. Check whether the API server is running.';
+  const msg='Không thể tải dữ liệu. Vui lòng kiểm tra máy chủ API.';
   ['overview-stations','station-table','forecast-table','history-table'].forEach(id=>{
-    if($(id) && $(id).innerHTML.includes('Loading')) $(id).innerHTML=`<tr><td>${msg}</td></tr>`;
+    if($(id) && $(id).innerHTML.includes('Đang tải')) $(id).innerHTML=`<tr><td>${msg}</td></tr>`;
   });
 }
 
@@ -445,8 +445,8 @@ function tick(){setText('clock',new Date().toLocaleTimeString('vi-VN'))}
 tick();setInterval(tick,1000);
 
 forecastChart=createChart('forecastChart',[],[{label:'PM2.5',data:[],backgroundColor:'#38d9e6',borderRadius:5}],false);
-detailForecastChart=createChart('detailForecastChart',[],[{label:'Predicted PM2.5',data:[],backgroundColor:'#55dda1',borderRadius:5}],false);
-modelChart=createChart('modelChart',['Baseline','Random Forest','Ensemble'],[{label:'MAE',data:[10.0499,9.3498,9.2277],backgroundColor:['#45616e','#579bff','#38d9e6'],borderRadius:5}],false);
+detailForecastChart=createChart('detailForecastChart',[],[{label:'PM2.5 dự báo',data:[],backgroundColor:'#55dda1',borderRadius:5}],false);
+modelChart=createChart('modelChart',['Mô hình cơ sở','Rừng ngẫu nhiên','Mô hình kết hợp'],[{label:'MAE',data:[10.0499,9.3498,9.2277],backgroundColor:['#45616e','#579bff','#38d9e6'],borderRadius:5}],false);
 
 async function refresh() {
   try {
@@ -679,7 +679,7 @@ setInterval(refresh,30000);
         <div id="account-avatar">U</div>
 
         <div style="text-align:left">
-            <div id="account-name">Loading...</div>
+            <div id="account-name">Đang tải...</div>
             <div id="account-username">@user</div>
         </div>
 
